@@ -1,0 +1,8 @@
+/* Fontes locais (nada vem da internet). Licenças em fontes/licencas/. */
+@font-face { font-family: 'Ubuntu Sans'; src: url(../fontes/UbuntuSans.ttf) format('truetype'); font-weight: 100 800; font-display: swap; }
+@font-face { font-family: 'Open Sans'; src: url(../fontes/OpenSans-Regular.ttf) format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Open Sans'; src: url(../fontes/OpenSans-Bold.ttf) format('truetype'); font-weight: 600 800; font-display: swap; }
+@font-face { font-family: 'Lato'; src: url(../fontes/Lato-Regular.ttf) format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Lato'; src: url(../fontes/Lato-Bold.ttf) format('truetype'); font-weight: 600 800; font-display: swap; }
+@font-face { font-family: 'Noto Sans'; src: url(../fontes/NotoSans-Regular.ttf) format('truetype'); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: 'Noto Sans'; src: url(../fontes/NotoSans-Bold.ttf) format('truetype'); font-weight: 600 800; font-display: swap; }

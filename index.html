@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Nada sai deste computador: sem rede, sem scripts de fora, sem formulários enviados. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'; worker-src 'none'; manifest-src 'none'; media-src 'none'">
+<meta name="referrer" content="no-referrer">
+<!-- O título da aba é fixo: nunca mostra nome de paciente. -->
+<title>Fichas de Atendimento</title>
+<link rel="icon" href="img/logo-sus.webp">
+<link rel="stylesheet" href="css/fontes.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/impressao.css">
+<style id="estilo-pagina"></style>
+</head>
+<body>
+<!-- Tela de bloqueio: aparece ao abrir, ao bloquear e por inatividade. -->
+<div id="bloqueio" class="bloqueio">
+  <div class="bl-caixa">
+    <img class="bl-logo" src="img/logo-sus.webp" alt="SUS — Sistema Único de Saúde">
+    <h1>Fichas de Atendimento</h1>
+    <div id="bl-corpo"><p class="sub">Carregando…</p></div>
+  </div>
+</div>
+
+<header class="topo">
+  <div class="marca">
+    <img id="topo-logo" src="img/logo-sus.webp" alt="SUS — Sistema Único de Saúde">
+    <div class="marca-txt">
+      <div class="unidade" id="topo-unidade">Unidade de Saúde</div>
+      <div class="prof" id="topo-prof"></div>
+    </div>
+  </div>
+  <nav class="abas-topo" aria-label="Seções">
+    <button data-secao="atender" class="ativo">Atendimento</button>
+    <button data-secao="modelos">Modelos</button>
+    <button data-secao="privacidade">Privacidade/LGPD</button>
+    <button data-secao="ajustes">Ajustes</button>
+  </nav>
+  <button class="estado" id="estado" title="Situação do salvamento"><span class="ponto"></span><span class="txt">…</span></button>
+  <button class="btn-bloq" id="btn-bloquear" title="Bloqueia o programa e apaga a chave da memória">🔒 Bloquear agora</button>
+</header>
+
+<div class="corpo">
+  <aside class="lateral" aria-label="Pacientes">
+    <div class="lateral-topo">
+      <input type="search" id="busca" placeholder="Buscar paciente (nome, CPF, CNS)" autocomplete="off">
+      <button class="btn primario largo" id="btn-novo-pac">+ Novo paciente</button>
+    </div>
+    <ul class="lista-pac" id="lista-pac"></ul>
+    <div class="lateral-rodape" id="lateral-rodape"></div>
+  </aside>
+  <main id="principal" tabindex="-1"></main>
+</div>
+
+<!-- Cadastro do paciente (só o necessário ao cuidado) -->
+<dialog id="dlg-paciente" class="dlg">
+  <form method="dialog" id="form-paciente" autocomplete="off">
+    <h2 id="dlg-paciente-tit">Paciente</h2>
+    <div class="grade g2">
+      <label class="col2">Nome completo *<input name="nome" required autocomplete="off"></label>
+      <label class="col2">Nome social<input name="nomeSocial" autocomplete="off"></label>
+      <label>Data de nascimento<input name="nasc" type="date"></label>
+      <label>Sexo<select name="sexo"><option value="">—</option><option value="F">Feminino</option><option value="M">Masculino</option><option value="I">Intersexo</option></select></label>
+      <label>CNS (Cartão SUS)<input name="cns" inputmode="numeric" autocomplete="off"></label>
+      <label>CPF<input name="cpf" inputmode="numeric" autocomplete="off"></label>
+      <label>Telefone<input name="tel" autocomplete="off"></label>
+      <label>Nome da mãe<input name="mae" autocomplete="off"></label>
+      <label class="col2">Endereço<input name="end" autocomplete="off"></label>
+      <label class="col2">Alergias<input name="alergias" autocomplete="off" placeholder="Ex.: dipirona, penicilina"></label>
+      <label class="col2">Problemas / condições em acompanhamento<textarea name="obs" rows="2" placeholder="Ex.: HAS, DM2"></textarea></label>
+    </div>
+    <p class="dica">Preencha só o que for necessário ao cuidado (LGPD: minimização). Tudo é guardado cifrado.</p>
+    <div class="dlg-acoes">
+      <button type="button" class="btn perigo" id="btn-arquivar-pac" hidden>Arquivar</button>
+      <span class="esp"></span>
+      <button type="button" class="btn" value="cancelar" data-fechar>Cancelar</button>
+      <button type="submit" class="btn primario" value="ok">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Impressão: escolha das fichas + pré-visualização -->
+<dialog id="dlg-imprimir" class="dlg dlg-imprimir">
+  <div class="imp-grade">
+    <div class="imp-opcoes">
+      <h2>Imprimir fichas</h2>
+      <div id="imp-itens" class="imp-lista"></div>
+      <fieldset class="imp-fs">
+        <legend>Folha A4</legend>
+        <label>Fonte<select id="imp-fonte"></select></label>
+        <label title="Cabeçalho, dados do paciente e assinatura têm tamanho fixo">Tamanho do conteúdo clínico <output id="imp-tam-v"></output><input type="range" id="imp-tam" min="8" max="14" step="0.5"></label>
+        <label class="chk"><input type="checkbox" id="imp-adendos"> Incluir adendos</label>
+        <label class="chk"><input type="checkbox" id="imp-folha"> Cada ficha em folha nova</label>
+      </fieldset>
+      <p class="dica" id="imp-resumo"></p>
+      <div class="dlg-acoes">
+        <button type="button" class="btn" data-fechar>Fechar</button>
+        <span class="esp"></span>
+        <button type="button" class="btn primario" id="btn-imp-ok">Imprimir</button>
+      </div>
+    </div>
+    <div class="imp-previa">
+      <div class="previa-rot">Pré-visualização</div>
+      <div class="previa-caixa" id="previa-caixa"></div>
+    </div>
+  </div>
+</dialog>
+
+<!-- Senha de um arquivo cifrado com outra senha (outro computador ou senha antiga) -->
+<dialog id="dlg-senha" class="dlg" style="width:min(480px,94vw)">
+  <form method="dialog" id="form-senha">
+    <h2>Senha do arquivo</h2>
+    <p class="dica" id="dlg-senha-txt"></p>
+    <label>Senha<input type="password" id="dlg-senha-campo" autocomplete="off"></label>
+    <p class="dica" id="dlg-senha-erro" style="color:var(--verm)"></p>
+    <div class="dlg-acoes"><span class="esp"></span>
+      <button type="button" class="btn" id="dlg-senha-cancelar">Pular</button>
+      <button type="submit" class="btn primario" value="ok">Abrir</button></div>
+  </form>
+</dialog>
+
+<!-- Diálogo genérico -->
+<dialog id="dlg" class="dlg"><div id="dlg-corpo"></div></dialog>
+
+<div id="area-impressao"></div>
+<div id="toasts" aria-live="polite"></div>
+
+<script src="js/util.js"></script>
+<script src="js/cripto.js"></script>
+<script src="js/dados.js"></script>
+<script src="js/padrao.js"></script>
+<script src="js/impressao.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

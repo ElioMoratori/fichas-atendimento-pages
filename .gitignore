@@ -1,0 +1,10 @@
+# Dados de pacientes nunca vão para o git — nem cifrados.
+*.json
+*.cifrado*
+backup/
+backups/
+dados/
+**/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]/
+exportacao-paciente-*
+fichas-atendimento-copia-*
+.claude/
