@@ -157,6 +157,8 @@ input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--sus); marg
 .toast { background: var(--tinta); color: #fff; padding: 10px 18px; border-radius: 9px; font-size: .9rem; box-shadow: 0 6px 20px rgba(0, 0, 0, .25); transition: opacity .4s; }
 .toast.erro { background: var(--verm); } .toast.ok { background: var(--verde); }
 .toast.sai { opacity: 0; }
+.nova-versao { display: flex; align-items: center; gap: 12px; }
+.nova-versao .btn { background: #fff; color: var(--verde); border-color: #fff; }
 
 @media (max-width: 900px) {
   .corpo { grid-template-columns: 1fr; }

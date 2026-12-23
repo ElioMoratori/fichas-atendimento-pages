@@ -19,6 +19,28 @@ Clique duas vezes em **`index.html`**. Use o **Google Chrome** ou o **Microsoft 
 
 **Bloquear:** botão **🔒 Bloquear agora** (ou `Ctrl+Shift+L`) — bloqueia também as outras abas abertas. O programa se bloqueia sozinho após **10 minutos sem uso** (ajustável em *Ajustes → Segurança*, de 1 a 120 min).
 
+## Versão para o GitHub Pages (este repositório)
+
+Este é um *fork* do repositório privado `fichas-atendimento`, preparado para ser publicado no **GitHub Pages**: <https://eliomoratori.github.io/fichas-atendimento-pages/>. O original continua ligado como `upstream`.
+
+- **Funciona sem internet:** depois da primeira visita, o `sw.js` guarda o programa no navegador e a página abre mesmo offline. Quando há internet, a versão nova é baixada por trás e aparece o aviso **"Nova versão disponível — Atualizar agora"**.
+- **Instala como aplicativo:** no Chrome/Edge, use o ícone de instalar na barra de endereço.
+- **Os dados nunca vão para o GitHub:** o site entrega só o programa. Pacientes e fichas ficam **cifrados** no navegador de quem usa e nas pastas que essa pessoa escolher. A página não pode fazer nenhuma conexão (`connect-src 'none'`).
+- **Endereço compartilhado:** tudo o que for publicado em `eliomoratori.github.io` (como o Prescrição Fácil) divide o mesmo armazenamento do navegador. Os dados continuam cifrados, mas não publique nesse endereço sites com scripts de terceiros.
+- **Dados separados:** os dados usados pelo endereço do Pages ficam separados dos usados abrindo o `index.html` do disco. Para levar de um para o outro, use a pasta de dados, o backup ou a cópia manual (a senha é a mesma do arquivo).
+
+### Ao publicar uma mudança
+
+Se mudar qualquer arquivo do programa, troque também `VERSAO` em `sw.js` (por exemplo `fichas-atendimento-v2`). Se criar um arquivo novo, inclua-o na lista `ARQUIVOS` do `sw.js`.
+
+### Trazer as novidades do original
+
+```bash
+git pull upstream main
+```
+
+O envio para o `upstream` está bloqueado de propósito: este fork nunca altera o repositório original.
+
 ## Onde ficam os dados
 
 Tudo fica **neste computador**, sempre **cifrado**:
